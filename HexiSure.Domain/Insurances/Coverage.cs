@@ -1,0 +1,36 @@
+﻿using HexiSure.Domain.Insurables;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace HexiSure.Domain.Insurances
+{
+    public class Coverage
+    {
+        private readonly double _baseCostPerMonth;
+
+        public double CostPerMonth { get; }
+        public IInsurable InsuredObject { get; set; }
+        public string Name { get; set; }
+
+        public Coverage(double baseCostPerMonth, string name)
+        {
+            _baseCostPerMonth = baseCostPerMonth;
+            Name = name;
+        }
+
+        public Coverage(double baseCostPerMonth, IInsurable insuredObject, string name)
+        {
+            _baseCostPerMonth = baseCostPerMonth;
+            InsuredObject = insuredObject;
+            Name = name;
+        }
+
+        public override string ToString()
+        {
+            return Name;
+        }
+    }
+}
