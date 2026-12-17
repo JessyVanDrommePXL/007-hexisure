@@ -1,11 +1,10 @@
-﻿using HexiSure.Domain.Insurables;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HexiSure.Domain
+namespace HexiSure.Domain.Entities.Insurables
 {
     public class Car : IInsurable
     {

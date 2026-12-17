@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HexiSure.Domain
+namespace HexiSure.Domain.Entities.Insurables
 {
     public class Municipality
     {

@@ -1,15 +1,13 @@
-﻿using HexiSure.Domain.Insurables;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HexiSure.Domain
+namespace HexiSure.Domain.Entities.Insurables
 {
     public class Residence : IInsurable
     {
-        private readonly string _type;
         // TODO: Zorg er voor dat de setter van Type enkel de bovenstaande waardes toelaat.
         private readonly string[] PossibleTypes = ["Open", "Half open", "Gesloten", "Appartement"];
 
@@ -19,7 +17,20 @@ namespace HexiSure.Domain
         public double LivingArea { get; set; }
         public double MarketValue { get; set; }
         public Municipality Municipality { get; set; }
-        public string Type { get; set; }
+
+        private string _type;
+        public string Type
+        {
+            get { return _type; }
+            set 
+            {
+                if (PossibleTypes.Contains(value))
+                    _type = value;
+                else
+                    throw new ArgumentException("Ongeldige woningtype.");
+            }
+        }
+
 
 
         // TODO: Valideer bij instellen van het type of deze voorkomt in de opgelegde lijst.

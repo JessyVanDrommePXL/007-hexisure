@@ -1,11 +1,11 @@
-﻿using HexiSure.Domain.Insurables;
+﻿using HexiSure.Domain.Entities.Insurables;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HexiSure.Domain.Insurances
+namespace HexiSure.Domain.Entities.Insurances
 {
     public class Coverage
     {
@@ -21,11 +21,11 @@ namespace HexiSure.Domain.Insurances
             Name = name;
         }
 
-        public Coverage(double baseCostPerMonth, IInsurable insuredObject, string name)
+        public Coverage(double baseCostPerMonth, string name, IInsurable insuredObject)
         {
             _baseCostPerMonth = baseCostPerMonth;
-            InsuredObject = insuredObject;
             Name = name;
+            InsuredObject = insuredObject;
         }
 
         public override string ToString()
